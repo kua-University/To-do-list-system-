@@ -15,6 +15,7 @@ int main() {
         cout << "1. Add a New Task" << endl;
         cout << "2. View All Tasks" << endl;
         cout << "3. Mark Task as Completed" << endl;
+        cout << "4. Edit an Existing Task" << endl;
         cout << "0. Exit" << endl;
 
         cout << "Enter your choice: ";
@@ -65,6 +66,25 @@ int main() {
                 if (taskNumber >= 1 && taskNumber <= taskCount) {
                     completed[taskNumber - 1] = true;
                     cout << "Task marked as completed!" << endl;
+                } else {
+                    cout << "Invalid task number!" << endl;
+                }
+            }
+        }
+
+        else if (choice == 4) {
+            if (taskCount == 0) {
+                cout << "No tasks available!" << endl;
+            } else {
+                cout << "Enter task number to edit: ";
+                cin >> taskNumber;
+                cin.ignore();
+
+                if (taskNumber >= 1 && taskNumber <= taskCount) {
+                    cout << "Enter the new task: ";
+                    getline(cin, taskPtr[taskNumber - 1]);
+
+                    cout << "Task updated successfully!" << endl;
                 } else {
                     cout << "Invalid task number!" << endl;
                 }
