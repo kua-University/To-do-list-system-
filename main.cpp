@@ -5,20 +5,56 @@ using namespace std;
 
 int main() {
     string tasks[100];
-    int choice;
+    string *taskPtr = tasks;
     int taskCount = 0;
+    int choice;
 
-    cout << "===== TO-DO LIST MANAGEMENT SYSTEM =====" << endl;
+    while (true) {
+        cout << "\n===== TO-DO LIST MANAGEMENT SYSTEM =====" << endl;
+        cout << "1. Add a New Task" << endl;
+        cout << "2. View All Tasks" << endl;
+        cout << "0. Exit" << endl;
 
-    cout << "\n1. Add a New Task" << endl;
-    cout << "Enter your task: ";
+        cout << "Enter your choice: ";
+        cin >> choice;
+        cin.ignore();
 
-    getline(cin, tasks[taskCount]);
+        if (choice == 1) {
+            if (taskCount < 100) {
+                cout << "Enter your task: ";
+                getline(cin, taskPtr[taskCount]);
 
-    taskCount++;
+                taskCount++;
 
-    cout << "\nTask added successfully!" << endl;
-    cout << "Your task: " << tasks[0] << endl;
+                cout << "Task added successfully!" << endl;
+            }
+            else {
+                cout << "Task list is full!" << endl;
+            }
+        }
+
+        else if (choice == 2) {
+            if (taskCount == 0) {
+                cout << "No tasks available!" << endl;
+            }
+            else {
+                cout << "\n===== YOUR TASKS =====" << endl;
+
+                for (int i = 0; i < taskCount; i++) {
+                    cout << i + 1 << ". " << taskPtr[i] << endl;
+                }
+            }
+        }
+
+        else if (choice == 0) {
+            cout << "Goodbye!" << endl;
+            break;
+        }
+
+        else {
+            cout << "Invalid choice! Try again." << endl;
+        }
+    }
 
     return 0;
 }
