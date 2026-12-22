@@ -1,18 +1,20 @@
-
 #include <iostream>
 #include <string>
 using namespace std;
 
 int main() {
     string tasks[100];
+    bool completed[100] = {false};
     string *taskPtr = tasks;
     int taskCount = 0;
     int choice;
+    int taskNumber;
 
     while (true) {
         cout << "\n===== TO-DO LIST MANAGEMENT SYSTEM =====" << endl;
         cout << "1. Add a New Task" << endl;
         cout << "2. View All Tasks" << endl;
+        cout << "3. Mark Task as Completed" << endl;
         cout << "0. Exit" << endl;
 
         cout << "Enter your choice: ";
@@ -24,11 +26,11 @@ int main() {
                 cout << "Enter your task: ";
                 getline(cin, taskPtr[taskCount]);
 
+                completed[taskCount] = false;
                 taskCount++;
 
                 cout << "Task added successfully!" << endl;
-            }
-            else {
+            } else {
                 cout << "Task list is full!" << endl;
             }
         }
@@ -36,12 +38,35 @@ int main() {
         else if (choice == 2) {
             if (taskCount == 0) {
                 cout << "No tasks available!" << endl;
-            }
-            else {
+            } else {
                 cout << "\n===== YOUR TASKS =====" << endl;
 
                 for (int i = 0; i < taskCount; i++) {
-                    cout << i + 1 << ". " << taskPtr[i] << endl;
+                    cout << i + 1 << ". " << taskPtr[i];
+
+                    if (completed[i]) {
+                        cout << " [Completed]";
+                    } else {
+                        cout << " [Pending]";
+                    }
+
+                    cout << endl;
+                }
+            }
+        }
+
+        else if (choice == 3) {
+            if (taskCount == 0) {
+                cout << "No tasks available!" << endl;
+            } else {
+                cout << "Enter task number to mark as completed: ";
+                cin >> taskNumber;
+
+                if (taskNumber >= 1 && taskNumber <= taskCount) {
+                    completed[taskNumber - 1] = true;
+                    cout << "Task marked as completed!" << endl;
+                } else {
+                    cout << "Invalid task number!" << endl;
                 }
             }
         }
