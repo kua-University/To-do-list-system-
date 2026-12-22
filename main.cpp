@@ -16,6 +16,7 @@ int main() {
         cout << "2. View All Tasks" << endl;
         cout << "3. Mark Task as Completed" << endl;
         cout << "4. Edit an Existing Task" << endl;
+        cout << "5. Delete an Existing Task" << endl;
         cout << "0. Exit" << endl;
 
         cout << "Enter your choice: ";
@@ -85,6 +86,29 @@ int main() {
                     getline(cin, taskPtr[taskNumber - 1]);
 
                     cout << "Task updated successfully!" << endl;
+                } else {
+                    cout << "Invalid task number!" << endl;
+                }
+            }
+        }
+
+        else if (choice == 5) {
+            if (taskCount == 0) {
+                cout << "No tasks available!" << endl;
+            } else {
+                cout << "Enter task number to delete: ";
+                cin >> taskNumber;
+
+                if (taskNumber >= 1 && taskNumber <= taskCount) {
+
+                    for (int i = taskNumber - 1; i < taskCount - 1; i++) {
+                        taskPtr[i] = taskPtr[i + 1];
+                        completed[i] = completed[i + 1];
+                    }
+
+                    taskCount--;
+
+                    cout << "Task deleted successfully!" << endl;
                 } else {
                     cout << "Invalid task number!" << endl;
                 }
